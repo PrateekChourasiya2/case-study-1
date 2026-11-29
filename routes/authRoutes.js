@@ -7,7 +7,7 @@ const authRouter = express.Router();
 
 authRouter.post('/register', validateRequest(registerSchema), register);
 authRouter.post('/login', validateRequest(loginSchema), login);
-authRouter.post('/logout', logout);
+authRouter.post('/logout', userMiddleware, logout);
 authRouter.get('/profile', userMiddleware, getProfile);
 
 module.exports = authRouter;

@@ -7,7 +7,6 @@ const userMiddleware = async (req, res, next) => {
     try {
         let token = req.cookies?.token;
 
-        // Also allow Authorization header (Bearer token) for flexibility in Postman
         if (!token && req.headers.authorization && req.headers.authorization.startsWith('Bearer ')) {
             token = req.headers.authorization.split(' ')[1];
         }
@@ -18,7 +17,6 @@ const userMiddleware = async (req, res, next) => {
 
         const payload = jwt.verify(token, process.env.JWT_KEY);
 
-        // Validate that payload contains a valid MongoDB ObjectId before querying DB
         if (!payload?._id || !mongoose.Types.ObjectId.isValid(payload._id)) {
             return next(new AppError('Invalid token payload. Please log in again.', 401));
         }

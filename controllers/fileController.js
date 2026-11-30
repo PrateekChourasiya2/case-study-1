@@ -5,9 +5,6 @@ const AppError = require('../utils/AppError');
 const { getFileCategory } = require('../utils/fileCategories');
 const { uploadToS3, deleteFromS3, getPresignedDownloadUrl } = require('../utils/s3Helper');
 
-/**
- * Upload a file to S3 and store metadata in MongoDB.
- */
 const uploadFile = async (req, res, next) => {
     try {
         if (!req.file) {
@@ -105,9 +102,6 @@ const getAllFiles = async (req, res, next) => {
     }
 };
 
-/**
- * View metadata for a single file by ID.
- */
 const getFileById = async (req, res, next) => {
     try {
         const { id } = req.params;
@@ -127,9 +121,6 @@ const getFileById = async (req, res, next) => {
     }
 };
 
-/**
- * Download — returns a presigned URL (valid 1 hour) instead of streaming from disk.
- */
 const downloadFile = async (req, res, next) => {
     try {
         const { id } = req.params;
@@ -151,9 +142,6 @@ const downloadFile = async (req, res, next) => {
     }
 };
 
-/**
- * Update file display name and/or replace the file on S3.
- */
 const updateFile = async (req, res, next) => {
     try {
         const { id } = req.params;
@@ -204,9 +192,6 @@ const updateFile = async (req, res, next) => {
     }
 };
 
-/**
- * Delete file from S3 and remove metadata from MongoDB.
- */
 const deleteFile = async (req, res, next) => {
     try {
         const { id } = req.params;

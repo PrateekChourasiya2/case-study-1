@@ -2,7 +2,6 @@ const multer = require('multer');
 const AppError = require('../utils/AppError');
 const { getFileCategory, isFileAllowed } = require('../utils/fileCategories');
 
-// Memory storage — file held in RAM as req.file.buffer, then forwarded to S3
 const storage = multer.memoryStorage();
 
 const fileFilter = (req, file, cb) => {

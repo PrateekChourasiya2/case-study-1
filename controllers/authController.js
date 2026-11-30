@@ -3,9 +3,6 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/user');
 const AppError = require('../utils/AppError');
 
-/**
- * Register a new user account.
- */
 const register = async (req, res, next) => {
     try {
         const { userName, emailId, password } = req.body;
@@ -49,9 +46,6 @@ const register = async (req, res, next) => {
     }
 };
 
-/**
- * Log into an existing account.
- */
 const login = async (req, res, next) => {
     try {
         const { emailId, password } = req.body;
@@ -96,9 +90,6 @@ const login = async (req, res, next) => {
     }
 };
 
-/**
- * Log out and clear the JWT cookie.
- */
 const logout = async (req, res, next) => {
     try {
         res.cookie('token', '', { expires: new Date(0) });
@@ -111,9 +102,6 @@ const logout = async (req, res, next) => {
     }
 };
 
-/**
- * Get profile of the currently logged-in user, including uploaded files and count.
- */
 const getProfile = async (req, res, next) => {
     try {
         const user = await User.findById(req.result._id)

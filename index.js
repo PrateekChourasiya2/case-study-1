@@ -18,7 +18,6 @@ app.use(loggerMiddleware);
 
 // Body parsers
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
 // Static files (CSS, client-side JS)

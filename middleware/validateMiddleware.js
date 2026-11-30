@@ -1,10 +1,6 @@
 const z = require('zod');
 const AppError = require('../utils/AppError');
 
-/**
- * Middleware factory for request body validation using Zod.
- * Matching the exact pattern from your event-management-app reference repo.
- */
 const validateRequest = (schema) => (req, res, next) => {
     const result = schema.safeParse(req.body);
 
@@ -18,7 +14,7 @@ const validateRequest = (schema) => (req, res, next) => {
     next();
 };
 
-// ─── Auth Schemas ─────────────────────────────────────────────────────────────
+// Auth Schemas 
 
 const passwordValidation = z
     .string()
@@ -51,7 +47,7 @@ const loginSchema = z.object({
     password: z.string().min(1, 'Password is required')
 });
 
-// ─── File Schemas ─────────────────────────────────────────────────────────────
+// File Schemas
 
 const updateFileSchema = z.object({
     name: z.string().trim().max(100, 'File name cannot exceed 100 characters').optional().or(z.literal(''))

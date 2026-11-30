@@ -1,7 +1,8 @@
 const express = require('express');
 const cookieParser = require('cookie-parser');
 const path = require('path');
-require('dotenv').config();
+
+if (process.env.NODE_ENV !== 'test') require('dotenv').config();
 
 const main = require('./config/db');
 const authRouter = require('./routes/authRoutes');
@@ -60,4 +61,8 @@ async function initializeConnection() {
     }
 }
 
-initializeConnection();
+if (require.main === module) {
+    initializeConnection();
+}
+
+module.exports = app;
